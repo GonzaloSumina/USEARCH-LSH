@@ -1,0 +1,28 @@
+- OpenMP threads: 1
+- Hardware acceleration compiled: serial, haswell, skylake, icelake, genoa, sapphire, sapphireamx, graniteamx, turin, sierra, alder
+- Hardware acceleration available: serial, haswell
+- Dataset: 
+-- Base vectors path: /workspace/fashion/fashion_train.f32bin
+-- Query vectors path: /workspace/fashion/fashion_test50.f32bin
+-- Ground truth neighbors path: /workspace/fashion/fashion_neighbors50.ibin
+-- Dimensions: 784
+-- Vectors count: 60000
+-- Queries count: 50
+-- Neighbors per query: 100
+
+===== LSH BENCHMARK =====
+-- Tables: 30
+-- Hashes per table: 4
+-- Bucket width: 1000.00
+-- Probes: 4
+-- Seed: 42
+-- Indexing time: 2.6834 s
+-- Query time: 0.1071 s
+-- Average query time: 0.002141 s
+-- QPS: 467.01
+-- Average candidates: 4709.22
+-- Average unique candidates: 4084.44
+-- Average distance calculations: 4084.44
+-- Recall@10: 81.40%
+-- Recall@50: 74.84%
+========================

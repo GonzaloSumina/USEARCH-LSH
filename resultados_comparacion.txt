@@ -1,0 +1,100 @@
+==========================================
+COMPARACION HNSW VS LSH - SIFT1M
+Fecha: Sat Dec  5 16:23:04 -05 2026
+==========================================
+
+
+==========================================
+RESULTADOS LSH
+==========================================
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+
+Cargando datasets...
+
+========== DATASET ==========
+Vectores de entrenamiento: 1000000
+Consultas disponibles: 10000
+Consultas evaluadas: 50
+Dimensiones: 128
+
+========== PARAMETROS LSH ==========
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+
+Construyendo indice...
+Ejecutando 50 consultas...
+
+========== RESULTADOS ==========
+Consultas evaluadas: 50
+Recall@10: 79.4000%
+Recall@50: 72.0000%
+T. Indexing: 13.6287 segundos
+T. Query (50): 3.2407 segundos
+Tiempo promedio por consulta: 64.8136 ms
+QPS: 15.4289
+
+========== ANALISIS DE CANDIDATOS ==========
+Candidatos promedio: 97729.4800
+Candidatos unicos promedio: 88979.4600
+Calculos de distancia promedio: 88979.4600
+
+Benchmark terminado.
+
+==========================================
+RESULTADOS HNSW
+==========================================
+Conectividad: 16
+Expansion Add: 128
+Expansion Search: 64
+Hilos: 4
+
+- OpenMP threads: 4
+- Hardware acceleration compiled: serial, haswell, skylake, icelake, genoa, sapphire, sapphireamx, graniteamx, turin, sierra, alder
+- Hardware acceleration available: serial, haswell
+- Dataset: 
+-- Base vectors path: /workspace/sift_train.f32bin
+-- Query vectors path: /workspace/sift_test50.f32bin
+-- Ground truth neighbors path: /workspace/sift_neighbors50.ibin
+-- Dimensions: 128
+-- Vectors count: 1000000
+-- Queries count: 50
+-- Neighbors per query: 100
+- Index: 
+-- Connectivity: 16
+-- Expansion @ Add: 128
+-- Expansion @ Search: 64
+-- Quantization: f32
+-- Metric: l2sq
+-- Hardware acceleration: haswell
+Will benchmark in-memory
+
+------------
+Indexing. 1000000 items
+3.277% [|                                                           ] 23252 vectors/s, finished 32770/10000006.554% [|||                                                         ] 14501 vectors/s, finished 65538/10000009.831% [|||||                                                       ] 9702 vectors/s, finished 98306/100000013.107% [|||||||                                                     ] 8741 vectors/s, finished 131074/100000016.384% [|||||||||                                                   ] 8433 vectors/s, finished 163842/100000019.661% [|||||||||||                                                 ] 7636 vectors/s, finished 196612/100000022.938% [|||||||||||||                                               ] 7564 vectors/s, finished 229380/100000026.215% [|||||||||||||||                                             ] 7135 vectors/s, finished 262148/100000029.492% [|||||||||||||||||                                           ] 6760 vectors/s, finished 294917/100000032.769% [|||||||||||||||||||                                         ] 6566 vectors/s, finished 327687/100000036.046% [|||||||||||||||||||||                                       ] 6353 vectors/s, finished 360455/100000039.323% [|||||||||||||||||||||||                                     ] 6284 vectors/s, finished 393225/100000042.599% [|||||||||||||||||||||||||                                   ] 5938 vectors/s, finished 425995/100000045.876% [|||||||||||||||||||||||||||                                 ] 5934 vectors/s, finished 458765/100000049.154% [|||||||||||||||||||||||||||||                               ] 5862 vectors/s, finished 491536/100000052.431% [|||||||||||||||||||||||||||||||                             ] 5544 vectors/s, finished 524305/100000055.707% [|||||||||||||||||||||||||||||||||                           ] 5780 vectors/s, finished 557074/100000058.984% [|||||||||||||||||||||||||||||||||||                         ] 5870 vectors/s, finished 589842/100000062.261% [|||||||||||||||||||||||||||||||||||||                       ] 5762 vectors/s, finished 622610/100000065.538% [|||||||||||||||||||||||||||||||||||||||                     ] 6226 vectors/s, finished 655381/100000068.815% [|||||||||||||||||||||||||||||||||||||||||                   ] 5974 vectors/s, finished 688149/100000072.092% [|||||||||||||||||||||||||||||||||||||||||||                 ] 5328 vectors/s, finished 720917/100000075.368% [|||||||||||||||||||||||||||||||||||||||||||||               ] 5160 vectors/s, finished 753685/100000078.645% [|||||||||||||||||||||||||||||||||||||||||||||||             ] 5969 vectors/s, finished 786453/100000081.922% [|||||||||||||||||||||||||||||||||||||||||||||||||           ] 5114 vectors/s, finished 819223/100000085.199% [|||||||||||||||||||||||||||||||||||||||||||||||||||         ] 5031 vectors/s, finished 851992/100000088.476% [|||||||||||||||||||||||||||||||||||||||||||||||||||||       ] 5207 vectors/s, finished 884761/100000091.753% [|||||||||||||||||||||||||||||||||||||||||||||||||||||||     ] 5579 vectors/s, finished 917531/100000095.030% [|||||||||||||||||||||||||||||||||||||||||||||||||||||||||   ] 4645 vectors/s, finished 950299/100000098.307% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||  ] 4601 vectors/s, finished 983069/1000000100.000% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 4846 vectors/s, finished 1000000/1000000[2K100 % completed, 6286 vectors/s
+Memory usage: 0.74 GB
+Search 100. 50 items
+100.000% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 2723 vectors/s, finished 50/50[2K100 % completed, 2635 vectors/s
+Recall@1 100.00 %
+Recall 100.00 %
+Recall@10 98.4000 %
+Recall@50 95.1600 %
+Join. 1 items
+0.500% [                                                            ] 22279 vectors/s, finished 5000/10000100.800% [                                                            ] 29345 vectors/s, finished 8000/10000141.700% [|                                                           ] 24776 vectors/s, finished 17000/10000202.000% [|                                                           ] 23974 vectors/s, finished 20000/10000203.800% [||                                                          ] 26834 vectors/s, finished 38000/10000254.000% [||                                                          ] 46088 vectors/s, finished 40000/10000275.000% [||                                                          ] 29449 vectors/s, finished 50000/10000299.300% [|||||                                                       ] 26321 vectors/s, finished 93000/10000469.700% [|||||                                                       ] 24882 vectors/s, finished 97000/10000469.800% [|||||                                                       ] 22559 vectors/s, finished 98000/100004610.200% [||||||                                                      ] 24654 vectors/s, finished 102000/100004610.999% [||||||                                                      ] 25737 vectors/s, finished 110000/100004612.599% [|||||||                                                     ] 25860 vectors/s, finished 126000/100004813.699% [||||||||                                                    ] 25873 vectors/s, finished 137000/100005414.099% [||||||||                                                    ] 25538 vectors/s, finished 141000/100005514.299% [||||||||                                                    ] 28130 vectors/s, finished 143000/100005515.699% [|||||||||                                                   ] 25808 vectors/s, finished 157000/100005716.599% [|||||||||                                                   ] 24952 vectors/s, finished 166000/100006117.599% [||||||||||                                                  ] 23957 vectors/s, finished 176000/100006618.299% [||||||||||                                                  ] 22772 vectors/s, finished 183000/100006818.699% [|||||||||||                                                 ] 25929 vectors/s, finished 187000/100007120.199% [||||||||||||                                                ] 27114 vectors/s, finished 202000/100007221.698% [|||||||||||||                                               ] 25796 vectors/s, finished 217000/100007429.469% [|||||||||||||||||                                           ] 25543 vectors/s, finished 299000/101462729.666% [|||||||||||||||||                                           ] 26336 vectors/s, finished 301000/101462735.284% [|||||||||||||||||||||                                       ] 25690 vectors/s, finished 358000/101463536.762% [||||||||||||||||||||||                                      ] 25129 vectors/s, finished 373000/101463938.141% [||||||||||||||||||||||                                      ] 28070 vectors/s, finished 387000/101464639.324% [|||||||||||||||||||||||                                     ] 25950 vectors/s, finished 399000/101465241.196% [||||||||||||||||||||||||                                    ] 27156 vectors/s, finished 418000/101465743.659% [||||||||||||||||||||||||||                                  ] 27160 vectors/s, finished 443000/101467547.305% [||||||||||||||||||||||||||||                                ] 27435 vectors/s, finished 480000/101469349.867% [|||||||||||||||||||||||||||||                               ] 25294 vectors/s, finished 506000/101470154.301% [||||||||||||||||||||||||||||||||                            ] 26296 vectors/s, finished 551000/101472054.990% [||||||||||||||||||||||||||||||||                            ] 27597 vectors/s, finished 558000/101472255.089% [|||||||||||||||||||||||||||||||||                           ] 35026 vectors/s, finished 559000/101472258.833% [|||||||||||||||||||||||||||||||||||                         ] 26276 vectors/s, finished 597000/101472861.789% [|||||||||||||||||||||||||||||||||||||                       ] 27983 vectors/s, finished 627000/101473965.237% [|||||||||||||||||||||||||||||||||||||||                     ] 27978 vectors/s, finished 662000/101475867.996% [||||||||||||||||||||||||||||||||||||||||                    ] 25005 vectors/s, finished 690000/101476668.390% [|||||||||||||||||||||||||||||||||||||||||                   ] 21963 vectors/s, finished 694000/101476671.542% [||||||||||||||||||||||||||||||||||||||||||                  ] 23945 vectors/s, finished 726000/101478471.641% [||||||||||||||||||||||||||||||||||||||||||                  ] 16814 vectors/s, finished 727000/101478471.739% [|||||||||||||||||||||||||||||||||||||||||||                 ] 16587 vectors/s, finished 728000/101478472.724% [|||||||||||||||||||||||||||||||||||||||||||                 ] 26481 vectors/s, finished 738000/101479673.020% [|||||||||||||||||||||||||||||||||||||||||||                 ] 28381 vectors/s, finished 741000/101479774.596% [||||||||||||||||||||||||||||||||||||||||||||                ] 25182 vectors/s, finished 757000/101480282.575% [|||||||||||||||||||||||||||||||||||||||||||||||||           ] 28352 vectors/s, finished 838000/101484086.417% [|||||||||||||||||||||||||||||||||||||||||||||||||||         ] 28830 vectors/s, finished 877000/101485286.909% [||||||||||||||||||||||||||||||||||||||||||||||||||||        ] 28141 vectors/s, finished 882000/101485287.599% [||||||||||||||||||||||||||||||||||||||||||||||||||||        ] 30342 vectors/s, finished 889000/101485688.288% [||||||||||||||||||||||||||||||||||||||||||||||||||||        ] 30087 vectors/s, finished 896000/101485894.001% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||    ] 26677 vectors/s, finished 954000/101488096.070% [|||||||||||||||||||||||||||||||||||||||||||||||||||||||||   ] 27489 vectors/s, finished 975000/101488897.350% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||  ] 29008 vectors/s, finished 988000/101489497.449% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||  ] 26711 vectors/s, finished 989000/101489497.843% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||  ] 29228 vectors/s, finished 993000/101489499.213% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| ] 28458 vectors/s, finished 1007000/101498599.312% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| ] 23874 vectors/s, finished 1008000/101498699.903% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| ] 22366 vectors/s, finished 1014000/10149870.000% [                                                            ] 55802400938748018688 vectors/s, finished 0/1014987Recall Joins 98.62 %
+Unmatched 0.04 % (363 items)
+Proposals 76.10 / man (76101692 total)
+[2K100 % completed, 0 vectors/s
+------------
+
+
+
+RESUMEN COMPARATIVO
+===================
+Recall@10: HNSW 98.40% | LSH 79.40%
+Recall@50: HNSW 95.16% | LSH 72.00%
+Indexing HNSW estimado: 159.0837 s
+Indexing LSH: 13.6287 s
+Query HNSW estimado: 0.018975 s
+Query LSH: 3.2407 s

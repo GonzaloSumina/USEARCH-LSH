@@ -1,0 +1,37 @@
+- OpenMP threads: 1
+- Hardware acceleration compiled: serial, haswell, skylake, icelake, genoa, sapphire, sapphireamx, graniteamx, turin, sierra, alder
+- Hardware acceleration available: serial, haswell
+- Dataset: 
+-- Base vectors path: /workspace/fashion/fashion_train.f32bin
+-- Query vectors path: /workspace/fashion/fashion_test50.f32bin
+-- Ground truth neighbors path: /workspace/fashion/fashion_neighbors50.ibin
+-- Dimensions: 784
+-- Vectors count: 60000
+-- Queries count: 50
+-- Neighbors per query: 100
+- Index: 
+-- Connectivity: 16
+-- Expansion @ Add: 128
+-- Expansion @ Search: 64
+-- Quantization: f32
+-- Metric: l2sq
+-- Hardware acceleration: haswell
+Will benchmark in-memory
+
+------------
+Indexing. 60000 items
+54.613% [||||||||||||||||||||||||||||||||                            ] 2275 vectors/s, finished 32768/60000100.000% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 1572 vectors/s, finished 60000/60000[2K100 % completed, 1891 vectors/s
+Memory usage: 0.27 GB
+Search 100. 50 items
+100.000% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 2317 vectors/s, finished 50/50[2K100 % completed, 2314 vectors/s
+Recall@1 100.00 %
+Recall 100.00 %
+Recall@10 100.0000 %
+Recall@50 99.6000 %
+Join. 1 items
+31.642% [||||||||||||||||||                                          ] 18562 vectors/s, finished 19000/6004791.323% [||||||||||||||||||||||||||||||||||||||||||||||||||||||      ] 18057 vectors/s, finished 55000/6022694.631% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||    ] 18879 vectors/s, finished 57000/6023499.899% [||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| ] 17441 vectors/s, finished 64000/640650.000% [                                                            ] 2116228939264932446208 vectors/s, finished 0/64065Recall Joins 99.57 %
+Unmatched 0.43 % (255 items)
+Proposals 77.94 / man (4676601 total)
+[2K100 % completed, 0 vectors/s
+------------
+

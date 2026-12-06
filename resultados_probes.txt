@@ -1,0 +1,195 @@
+
+==================================
+PRUEBA CON 1 PROBES
+==================================
+Cargando datasets...
+
+========== DATASET ==========
+Vectores de entrenamiento: 1000000
+Consultas disponibles: 10000
+Consultas evaluadas: 50
+Dimensiones: 128
+
+========== PARAMETROS LSH ==========
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+Probes por tabla: 1
+Semilla: 42
+
+Construyendo indice...
+Indice construido correctamente.
+
+Ejecutando 50 consultas...
+
+========== RESULTADOS ==========
+Consultas evaluadas: 50
+Recall@10: 78.4000%
+Recall@50: 69.8400%
+T. Indexing: 14.6351 segundos
+T. Query (50): 3.1359 segundos
+Tiempo promedio por consulta: 62.7177 ms
+QPS: 15.9445
+
+========== ANALISIS DE CANDIDATOS ==========
+Candidatos promedio: 106108.1800
+Candidatos unicos promedio: 96303.8000
+Calculos de distancia promedio: 96303.8000
+
+Benchmark terminado.
+
+==================================
+PRUEBA CON 2 PROBES
+==================================
+Cargando datasets...
+
+========== DATASET ==========
+Vectores de entrenamiento: 1000000
+Consultas disponibles: 10000
+Consultas evaluadas: 50
+Dimensiones: 128
+
+========== PARAMETROS LSH ==========
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+Probes por tabla: 2
+Semilla: 42
+
+Construyendo indice...
+Indice construido correctamente.
+
+Ejecutando 50 consultas...
+
+========== RESULTADOS ==========
+Consultas evaluadas: 50
+Recall@10: 91.6000%
+Recall@50: 88.8400%
+T. Indexing: 14.3450 segundos
+T. Query (50): 5.9485 segundos
+Tiempo promedio por consulta: 118.9710 ms
+QPS: 8.4054
+
+========== ANALISIS DE CANDIDATOS ==========
+Candidatos promedio: 207230.8400
+Candidatos unicos promedio: 173372.1000
+Calculos de distancia promedio: 173372.1000
+
+Benchmark terminado.
+
+==================================
+PRUEBA CON 4 PROBES
+==================================
+Cargando datasets...
+
+========== DATASET ==========
+Vectores de entrenamiento: 1000000
+Consultas disponibles: 10000
+Consultas evaluadas: 50
+Dimensiones: 128
+
+========== PARAMETROS LSH ==========
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+Probes por tabla: 4
+Semilla: 42
+
+Construyendo indice...
+Indice construido correctamente.
+
+Ejecutando 50 consultas...
+
+========== RESULTADOS ==========
+Consultas evaluadas: 50
+Recall@10: 99.4000%
+Recall@50: 97.8400%
+T. Indexing: 13.2850 segundos
+T. Query (50): 10.4653 segundos
+Tiempo promedio por consulta: 209.3052 ms
+QPS: 4.7777
+
+========== ANALISIS DE CANDIDATOS ==========
+Candidatos promedio: 400982.7000
+Candidatos unicos promedio: 293731.0200
+Calculos de distancia promedio: 293731.0200
+
+Benchmark terminado.
+
+==================================
+PRUEBA CON 8 PROBES
+==================================
+Cargando datasets...
+
+========== DATASET ==========
+Vectores de entrenamiento: 1000000
+Consultas disponibles: 10000
+Consultas evaluadas: 50
+Dimensiones: 128
+
+========== PARAMETROS LSH ==========
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+Probes por tabla: 8
+Semilla: 42
+
+Construyendo indice...
+Indice construido correctamente.
+
+Ejecutando 50 consultas...
+
+========== RESULTADOS ==========
+Consultas evaluadas: 50
+Recall@10: 100.0000%
+Recall@50: 99.7600%
+T. Indexing: 13.7107 segundos
+T. Query (50): 15.9264 segundos
+Tiempo promedio por consulta: 318.5287 ms
+QPS: 3.1394
+
+========== ANALISIS DE CANDIDATOS ==========
+Candidatos promedio: 745729.0400
+Candidatos unicos promedio: 449795.2400
+Calculos de distancia promedio: 449795.2400
+
+Benchmark terminado.
+
+==================================
+PRUEBA CON 16 PROBES
+==================================
+Cargando datasets...
+
+========== DATASET ==========
+Vectores de entrenamiento: 1000000
+Consultas disponibles: 10000
+Consultas evaluadas: 50
+Dimensiones: 128
+
+========== PARAMETROS LSH ==========
+Tablas: 30
+Hashes por tabla: 4
+Bucket width: 300
+Probes por tabla: 16
+Semilla: 42
+
+Construyendo indice...
+Indice construido correctamente.
+
+Ejecutando 50 consultas...
+
+========== RESULTADOS ==========
+Consultas evaluadas: 50
+Recall@10: 100.0000%
+Recall@50: 100.0000%
+T. Indexing: 13.8632 segundos
+T. Query (50): 22.0192 segundos
+Tiempo promedio por consulta: 440.3844 ms
+QPS: 2.2707
+
+========== ANALISIS DE CANDIDATOS ==========
+Candidatos promedio: 1365248.6600
+Candidatos unicos promedio: 628312.6000
+Calculos de distancia promedio: 628312.6000
+
+Benchmark terminado.
